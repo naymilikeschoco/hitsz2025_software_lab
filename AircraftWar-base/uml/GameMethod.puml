@@ -1,0 +1,54 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+abstract class Game{
+    + Game(): void
+    + checkAndUpdateDifficulty(): void
+    # increaseDifficulty(): void
+    # printDifficultyInfo(): void
+    + selectImage(): Image
+    + generateBoss(List<AbstractAircraft> enemyAircrafts): void
+    + showEndWindow(): void
+}
+class EasyGame{
+    # ELITE_ENEMY_PROBABILITY: int
+    # ELITEPLUS_ENEMY_PROBABILITY: int
+    # enemyMaxNumber: int
+    # cycleDuration: int
+    + selectImage(): Image
+    + showEndWindow(): void
+}
+class NormGame{
+    # ELITE_ENEMY_PROBABILITY: int
+    # ELITEPLUS_ENEMY_PROBABILITY: int
+    # bossGenerationScore: int
+    # enemyMaxNumber: int
+    # cycleDuration: int
+    # eliteProbabilityIncreaseRate: double
+    # elitePlusProbabilityIncreaseRate: double
+    # enemyHpIncreaseRate: double
+    # increaseDifficulty(): void
+    # printDifficultyInfo(): void
+    + selectImage(): Image
+    + generateBoss(List<AbstractAircraft> enemyAircrafts): void
+    + showEndWindow(): void
+}
+class HardGame{
+    # ELITE_ENEMY_PROBABILITY: int
+    # ELITEPLUS_ENEMY_PROBABILITY: int
+    # bossGenerationScore: int
+    # enemyMaxNumber: int
+    # cycleDuration: int
+    # eliteProbabilityIncreaseRate: double
+    # elitePlusProbabilityIncreaseRate: double
+    # enemyHpIncreaseRate: double
+    # increaseDifficulty(): void
+    # printDifficultyInfo(): void
+    + selectImage(): Image
+    + generateBoss(List<AbstractAircraft> enemyAircrafts): void
+    + showEndWindow(): void
+}
+Game <|-- EasyGame
+Game <|-- NormGame
+Game <|-- HardGame
+@enduml

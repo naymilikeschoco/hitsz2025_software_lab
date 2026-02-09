@@ -1,0 +1,40 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+interface DAO{
+    + getAll(): List<Ranking>
+    + addRanking(String playerName, int score): void
+}
+
+class RangkingDaoImpl{
+    - rankingList: List<Ranking>
+    - {static}FILE_NAME: String
+    + getAll(): List<Ranking>
+    + addRanking(String playerName, int score): void
+    - sortAndRank(): void
+    - saveRankingsToFile(): void
+    - loadRankingsFromFile(): void
+    + displayRankings(): void
+}
+DAO <|.. RangkingDaoImpl
+Game ..> RangkingDaoImpl
+
+class Game {
+    - rankingDao: RankingDaoImpl
+    + gameOver: void
+}
+
+class Ranking {
+    - score: int
+    -playerName: String
+    -rank: int
+    -time: Date
+    + setRank(int rank): void
+    + compareTo(Ranking other): int
+    + toString(): String
+    + {static} fromFileString(String fileString):Ranking
+}
+
+RangkingDaoImpl--> Ranking
+
+@enduml

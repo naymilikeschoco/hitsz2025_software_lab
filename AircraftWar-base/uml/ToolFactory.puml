@@ -1,0 +1,58 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+class EliteEnemy{
+    + EliteEnemy(int locationX, int locationY, int speedX, int speedY, int hp):
+    + forward():void
+    + shoot():List<BaseBullet>
+    + leftTool():BaseTool
+}
+EliteEnemy --> BaseTool
+EliteEnemy --> ToolFactory
+
+abstract class BaseTool
+{
+    - locationX:int
+    - locationY:int
+    - speedX:int
+    - speedY:int
+    + BaseTool(int locationX, int locationY)
+    + applyEffect(HeroAircraft hero)
+}
+interface ToolFactory{
+    +createTool(int locationX, int locationY, int speedX, int speedY):BaseTool
+}
+
+class LifeSupply{
+    + LifeSupply(int locationX, int locationY, int speedX, int speedY)
+    + applyEffect(HeroAircraft hero)
+}
+
+class FireSupply{
+    + FireSupply(int locationX, int locationY, int speedX, int speedY)
+    + applyEffect(HeroAircraft hero)
+}
+
+class BombSupply{
+    + BombSupply(int locationX, int locationY, int speedX, int speedY)
+    + applyEffect(HeroAircraft hero)
+}
+BaseTool <|-- LifeSupply
+BaseTool <|-- FireSupply
+BaseTool <|-- BombSupply
+
+class CreateBomb {
+    +createTool():BaseTool
+}
+class CreateFire {
+    +createTool():BaseTool
+}
+class CreateLife {
+    +createTool():BaseTool
+}
+ToolFactory <|-- CreateLife
+ToolFactory <|-- CreateFire
+ToolFactory <|-- CreateBomb
+ToolFactory ..> BaseTool
+
+@enduml

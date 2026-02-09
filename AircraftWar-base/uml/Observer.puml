@@ -1,0 +1,33 @@
+@startuml
+'https://plantuml.com/class-diagram
+class Game
+class BombSupply{
+    - observerList: List<Observer>
+    + addObserver(o: Observer): void
+    + removeObserver(o: Observer): void
+    + notifyAllObs(): void
+    + applyEffect(): void
+}
+interface Observer{
+    + update(): void
+}
+class MobEnemy{
+    + update(): void
+}
+class EliteEnemy{
+    + update(): void
+}
+class ElitePlusEnemy{
+    + update(): void
+}
+class EnemyBullet{
+    + update(): void
+}
+Observer <|.. MobEnemy
+Observer <|.. EliteEnemy
+Observer <|.. ElitePlusEnemy
+Observer <|.. EnemyBullet
+BombSupply o--> Observer
+Game --> BombSupply
+
+@enduml

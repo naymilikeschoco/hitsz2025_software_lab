@@ -1,0 +1,48 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+class Game{
+}
+Game --> EnemyFactory
+
+class Enemy{
+    + Enemy(int locationX, int locationY, int speedX, int speedY, int hp)
+    + shoot():List<BaseBullet>
+}
+interface EnemyFactory{
+    + createEnemy():Enemy
+}
+
+class MobEnemy {
+    + MobEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+    + forward():void
+    + shoot():List<BaseBullet>
+}
+class EliteEnemy {
+    + EliteEnemy(int locationX, int locationY, int speedX, int speedY, int hp):
+    + forward()::void
+    + shoot():List<BaseBullet>
+    + leftTool():BaseTool
+}
+class BossEnemy {
+    + BossEnemy(int locationX, int locationY, int speedX, int speedY, int hp)
+}
+Enemy <|-- EliteEnemy
+Enemy <|-- MobEnemy
+Enemy <|-- BossEnemy
+
+class CreateElite {
+    + createEnemy():Enemy
+}
+class CreateMob {
+    + createEnemy():Enemy
+}
+class CreateBoss {
+    + createEnemy():Enemy
+}
+EnemyFactory <|-- CreateElite
+EnemyFactory <|-- CreateMob
+EnemyFactory <|-- CreateBoss
+EnemyFactory ..> Enemy
+
+@enduml

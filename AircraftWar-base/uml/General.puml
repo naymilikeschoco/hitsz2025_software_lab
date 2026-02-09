@@ -1,0 +1,35 @@
+@startuml
+'https://plantuml.com/class-diagram
+class AbstractFlyingObject
+abstract class AbstractAircraft
+class BossEnemy
+class EliteEnemy
+class ElitePlusEnemy
+class Enemy
+class MobEnemy
+class HeroAircraft
+abstract class BaseTool
+abstract class BaseBullet
+class LifeSupply
+class FireSupply
+class BombSupply
+class FirePlusSupply
+class EnemyBullet
+class HeroBullet
+
+AbstractFlyingObject <|-- AbstractAircraft
+AbstractFlyingObject <|-- BaseTool
+AbstractFlyingObject <|-- BaseBullet
+Enemy <|-- BossEnemy
+Enemy <|-- EliteEnemy
+Enemy <|-- ElitePlusEnemy
+Enemy <|-- MobEnemy
+AbstractAircraft <|-- HeroAircraft
+AbstractAircraft <|-- Enemy
+BaseTool <|-- LifeSupply
+BaseTool <|-- FireSupply
+BaseTool <|-- BombSupply
+BaseTool <|-- FirePlusSupply
+BaseBullet <|-- EnemyBullet
+BaseBullet <|-- HeroBullet
+@enduml
